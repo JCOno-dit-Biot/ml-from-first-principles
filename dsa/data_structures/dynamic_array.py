@@ -1,18 +1,27 @@
-class DynamicArray:
+from collections.abc import Iterable
+from typing import Generic, TypeVar
+
+T = TypeVar("T")
+
+class DynamicArray(Generic[T]):
     """
     Simplified implementation of dynamic array to illustrate
     - automatic resizing
     - constant time access O(1) lookup
     """
 
-    def __init__(self, capacity: int = 1):
+    def __init__(self, data: Iterable[T] | None = None, capacity: int = 1):
 
         if capacity < 1:
             raise ValueError("Capacity must be >=1")
 
         self._capacity = capacity
         self._size = 0
-        self._data = [None] * capacity
+        self._data: list[T | None] = [None] * capacity
+
+        if data is not None:
+            for value in data:
+                self.append(value)
 
     def __len__(self) -> int:
         return self._size
