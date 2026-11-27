@@ -1,4 +1,4 @@
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from typing import Generic, TypeVar
 
 T = TypeVar("T")
@@ -27,13 +27,17 @@ class DynamicArray(Generic[T]):
         return self._size
 
     def __getitem__(self, index: int):
-        if index < 0 or index > self._size:
-            raise ImportError("Index is out of bounds")
+        if index < 0 or index >= self._size:
+            raise IndexError("Index is out of bounds")
         return self._data[index]
 
+    def __iter__(self) -> Iterator[T]:  
+        return DynamicArrayIterator(self)
+    
     def append(self, value):
         """
         Amortized time complexity O(1)
+        Memory usage is O(n)
         Worst case O(n) due to resizing
         """
         if self._size == self._capacity:
@@ -60,3 +64,23 @@ class DynamicArray(Generic[T]):
 
     def capacity(self):
         return self._capacity
+
+
+class DynamicArrayIterator(Iterator[T], Generic[T]):
+
+    def __init__(self, arr: DynamicArray):
+        self._pointer_idx = 0
+        self._arr = arr
+
+    def __iter__(self) -> Iterator[T]:
+        return self
+        
+    def __next__(self) -> T:
+        if self._pointer_idx < len(self._arr):
+            current_val = self._arr[self._pointer_idx]
+            #update pointer
+            self._pointer_idx+=1
+        else:
+            raise StopIteration
+
+        return current_val
