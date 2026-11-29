@@ -4,6 +4,7 @@ from typing import Generic, TypeVar
 T = TypeVar("T")
 
 class Node:
+
     def __init__(self, value: T):
         self._value = value
         self._next = None
@@ -27,7 +28,7 @@ class LinkedList(Generic[T]):
         if data is not None:
             for value in data:
                 self.append(value)
-
+    
     def append(self, value):
         new_node = Node(value)
         self._size += 1
@@ -47,6 +48,9 @@ class LinkedList(Generic[T]):
 
     def __len__(self):
         return self._size
+
+    def __iter__(self):
+        return LinkedListIterator(self)
         
     def __getitem__(self, key: int):
 
@@ -63,4 +67,23 @@ class LinkedList(Generic[T]):
             k+=1
             node = node.next_node()
         return node.node_value()
+
+
+class LinkedListIterator(Iterator[T], Generic[T]):
+
+    def __init__(self, linked_list: LinkedList):
+        self.current_node = linked_list._head
+
+    def __iter__(self) -> Iterator[T]:
+        return self
+
+    def __next__(self):
+        
+        if self.current_node is None:
+            raise StopIteration
+        
+        current_value = self.current_node.node_value()
+        self.current_node = self.current_node.next_node()
+        
+        return current_value
 

@@ -42,3 +42,19 @@ def test_linked_list_invalid_index():
 
     with pytest.raises(IndexError):
         linked[-1]
+
+def test_linked_list_iter():
+    linked_list = LinkedList([10,20,30])
+
+    assert list(linked_list) == [10, 20, 30]
+    assert list(linked_list) == [10, 20, 30]
+
+def test_independent_iterators():
+    arr = LinkedList([1, 2, 3])
+
+    it1 = iter(arr)
+    it2 = iter(arr)
+
+    assert next(it1) == 1
+    assert next(it1) == 2
+    assert next(it2) == 1
