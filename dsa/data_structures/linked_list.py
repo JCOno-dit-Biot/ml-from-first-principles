@@ -3,16 +3,16 @@ from typing import Generic, TypeVar
 
 T = TypeVar("T")
 
-class Node:
+class Node(Generic[T]):
 
     def __init__(self, value: T):
         self._value = value
-        self._next = None
+        self._next: Node[T] | None = None
         
-    def set_next(self, value):
+    def set_next(self, value: T):
         self._next = value
 
-    def node_value(self):
+    def node_value(self) -> T:
         return self._value
 
     def next_node(self):
@@ -27,9 +27,16 @@ class LinkedList(Generic[T]):
 
         if data is not None:
             for value in data:
-                self.append(value)
+                new_node = Node(value)
+                self._size += 1
+                if self._head is None :
+                    self._head =  new_node
+                    last_node_added = self._head
+                else:
+                    last_node_added.set_next(new_node)
+                    last_node_added = new_node
     
-    def append(self, value):
+    def append(self, value: T):
         new_node = Node(value)
         self._size += 1
         if self._head is None :
@@ -40,7 +47,7 @@ class LinkedList(Generic[T]):
                 node = node.next_node()
             node.set_next(new_node)
         
-    def prepend(self, value):
+    def prepend(self, value: T):
         node = Node(value)
         node.set_next(self._head)
         self._head = node
@@ -49,10 +56,10 @@ class LinkedList(Generic[T]):
     def __len__(self):
         return self._size
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[T]:
         return LinkedListIterator(self)
         
-    def __getitem__(self, key: int):
+    def __getitem__(self, key: int) -> T:
 
         if key < 0 or key > self._size - 1:
             raise IndexError
@@ -77,7 +84,7 @@ class LinkedListIterator(Iterator[T], Generic[T]):
     def __iter__(self) -> Iterator[T]:
         return self
 
-    def __next__(self):
+    def __next__(self) -> T:
         
         if self.current_node is None:
             raise StopIteration
