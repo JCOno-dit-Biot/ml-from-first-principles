@@ -1,4 +1,4 @@
-from dsa.data_structures.linked_list import Node, LinkedList
+from dsa.data_structures.linked_list.linked_list import LinkedList
 import pytest
 
 def test_linked_list_append():

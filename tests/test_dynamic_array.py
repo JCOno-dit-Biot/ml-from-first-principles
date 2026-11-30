@@ -1,5 +1,5 @@
 import pytest
-from dsa.data_structures.dynamic_array import DynamicArray, DynamicArrayIterator
+from dsa.data_structures.dynamic_array.dynamic_array import DynamicArray, DynamicArrayIterator
 
 
 def test_dynamic_array_init_empty():
