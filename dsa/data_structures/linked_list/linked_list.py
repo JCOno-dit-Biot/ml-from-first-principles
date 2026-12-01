@@ -35,6 +35,13 @@ class LinkedList(Generic[T]):
                 else:
                     last_node_added.set_next(new_node)
                     last_node_added = new_node
+                    
+    def pop_front(self):
+        head_value = self._head.node_value()
+        # replace current head by Node 1
+        self._head=self._head.next_node()
+        self._size -= 1
+        return head_value
     
     def append(self, value: T):
         new_node = Node(value)
