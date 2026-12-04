@@ -24,40 +24,45 @@ class LinkedList(Generic[T]):
     def __init__(self, data: Iterable[T] | None = None):
         self._head: Node | None = None
         self._size = 0
+        self._tail : Node | None = None
 
         if data is not None:
             for value in data:
-                new_node = Node(value)
-                self._size += 1
-                if self._head is None :
-                    self._head =  new_node
-                    last_node_added = self._head
-                else:
-                    last_node_added.set_next(new_node)
-                    last_node_added = new_node
+                self.append(value)
                     
     def pop_front(self):
-        head_value = self._head.node_value()
-        # replace current head by Node 1
-        self._head=self._head.next_node()
-        self._size -= 1
+
+        if self._size >= 1:
+            head_value = self._head.node_value()
+            # replace current head by Node 1
+            self._head=self._head.next_node()
+            self._size -= 1
+        else: 
+            raise IndexError("Linked list is empty")
+
+        # once head removed check if list is empty
+        if self._head is None:
+            # if it is update tail to None
+            self._tail = None
+            
         return head_value
-    
+
     def append(self, value: T):
         new_node = Node(value)
         self._size += 1
-        if self._head is None :
+        if self._tail is None :
             self._head =  new_node
+            self._tail = new_node
         else:
-            node = self._head
-            while node.next_node() is not None:
-                node = node.next_node()
-            node.set_next(new_node)
+            self._tail.set_next(new_node)
+            self._tail = new_node
         
     def prepend(self, value: T):
         node = Node(value)
         node.set_next(self._head)
         self._head = node
+        if self._head.next_node() is None:
+            self._tail = self._head
         self._size += 1
 
     def __len__(self):

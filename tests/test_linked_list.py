@@ -58,3 +58,39 @@ def test_independent_iterators():
     assert next(it1) == 1
     assert next(it1) == 2
     assert next(it2) == 1
+
+def test_pop_front():
+    arr = LinkedList([1, 2, 3])
+    assert arr.pop_front() == 1
+
+def test_pop_front_empty_raises():
+    empty_list = LinkedList[int]()
+
+    with pytest.raises(IndexError):
+        empty_list.pop_front()
+
+# test internal invariant directly
+def test_list_head_eq_tail_size_one():
+    arr = LinkedList([10, 20])
+
+    arr.pop_front()
+
+    assert len(arr) == 1
+    assert arr._head is arr._tail # check Node reference not just value
+    assert arr[0] == 20
+
+def test_pop_front_last_element():
+    arr = LinkedList([10])
+
+    assert arr.pop_front() == 10
+
+    assert len(arr) == 0
+    assert arr._head is None
+    assert arr._tail is None
+
+    # Ensure the list can be reused
+    arr.append(20)
+
+    assert len(arr) == 1
+    assert arr[0] == 20
+    assert arr._head is arr._tail
