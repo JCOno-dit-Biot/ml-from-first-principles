@@ -3,6 +3,7 @@ from typing import Generic, TypeVar
 K = TypeVar("K")
 V = TypeVar("V")
 
+LOAD_RATIO_THRESHOLD = 0.75
 
 class HashTable(Generic[K, V]):
     def __init__(self, capacity: int = 8):
@@ -30,7 +31,7 @@ class HashTable(Generic[K, V]):
                 return
 
         # check load factor and resize if needed
-        if (self._size + 1) / self._capacity > 0.75:
+        if (self._size + 1) / self._capacity > LOAD_RATIO_THRESHOLD:
             self._resize()
             i = hash(key) % self._capacity
 
