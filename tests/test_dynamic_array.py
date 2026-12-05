@@ -1,5 +1,8 @@
 import pytest
-from dsa.data_structures.dynamic_array.dynamic_array import DynamicArray, DynamicArrayIterator
+
+from dsa.data_structures.dynamic_array.dynamic_array import (
+    DynamicArray,
+)
 
 
 def test_dynamic_array_init_empty():
@@ -7,11 +10,13 @@ def test_dynamic_array_init_empty():
     assert len(array) == 0
     assert array.capacity() == 1
 
+
 def test_dynamic_array_append_no_resize():
     array = DynamicArray()
     array.append(10)
     assert len(array) == 1
     assert array.capacity() == 1
+
 
 def test_dynamic_array_append_resize():
     array = DynamicArray()
@@ -21,18 +26,21 @@ def test_dynamic_array_append_resize():
     array.append(20)
     assert array.capacity() == 2
 
+
 def test_dynamic_array_init_with_data():
-    array = DynamicArray([10,20,30])
+    array = DynamicArray([10, 20, 30])
 
     assert len(array) == 3
     assert array.capacity() == 4
+
 
 def test_getitem_out_of_bounds():
     arr = DynamicArray([1, 2, 3])
 
     with pytest.raises(IndexError):
         _ = arr[3]
-        
+
+
 def test_dynamic_array_get_item():
     # generate with range
     array = DynamicArray(range(10))
@@ -40,10 +48,11 @@ def test_dynamic_array_get_item():
     assert len(array) == 10
     assert array[5] == 5
 
-def test_dynamic_array_iter():
-    array = DynamicArray([10,20])
 
-    array_iter=iter(array)
+def test_dynamic_array_iter():
+    array = DynamicArray([10, 20])
+
+    array_iter = iter(array)
     assert next(array_iter) == 10
     assert next(array_iter) == 20
 

@@ -3,6 +3,7 @@ from typing import Generic, TypeVar
 
 T = TypeVar("T")
 
+
 class DynamicArray(Generic[T]):
     """
     Simplified implementation of dynamic array to illustrate
@@ -31,9 +32,9 @@ class DynamicArray(Generic[T]):
             raise IndexError("Index is out of bounds")
         return self._data[index]
 
-    def __iter__(self) -> Iterator[T]:  
+    def __iter__(self) -> Iterator[T]:
         return DynamicArrayIterator(self)
-    
+
     def append(self, value):
         """
         Amortized time complexity O(1)
@@ -67,19 +68,18 @@ class DynamicArray(Generic[T]):
 
 
 class DynamicArrayIterator(Iterator[T], Generic[T]):
-
     def __init__(self, arr: DynamicArray):
         self._pointer_idx = 0
         self._arr = arr
 
     def __iter__(self) -> Iterator[T]:
         return self
-        
+
     def __next__(self) -> T:
         if self._pointer_idx < len(self._arr):
             current_val = self._arr[self._pointer_idx]
-            #update pointer
-            self._pointer_idx+=1
+            # update pointer
+            self._pointer_idx += 1
         else:
             raise StopIteration
 

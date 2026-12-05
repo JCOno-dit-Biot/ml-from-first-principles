@@ -1,6 +1,6 @@
-from dsa.data_structures.queue.queue import Queue
 import pytest
 
+from dsa.data_structures.queue.queue import Queue
 
 
 @pytest.fixture
@@ -13,6 +13,7 @@ def queue():
 
     return queue
 
+
 def test_queue_enqueue():
     queue = Queue[int]()
 
@@ -22,13 +23,16 @@ def test_queue_enqueue():
 
     assert len(queue) == 3
 
+
 def test_queue_dequeue(queue):
     assert queue.dequeue() == 10
     assert queue.dequeue() == 20
     assert len(queue) == 1
 
+
 def test_queue_peek(queue):
     assert queue.peek() == 10
+
 
 def test_queue_empty_and_reuse():
     queue = Queue[int]()
