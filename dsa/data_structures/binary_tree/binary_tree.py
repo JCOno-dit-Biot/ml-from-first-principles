@@ -21,7 +21,7 @@ class Node(Generic[T]):
 
     def set_value(self, value):
         self._value = value 
-        
+
     def set_right(self, child):
         self._right = child
 
@@ -70,6 +70,16 @@ class BinaryTree(Generic[T]):
             yield from self._postorder_node(node.get_left())           
             yield from self._postorder_node(node.get_right())
             yield node.value() 
+
+    def _invert(self, root: Node[T]):
+
+        if root is None:
+            return  
+
+        self._invert(root._left)
+        self._invert(root._right)
+        
+        root._left, root._right = root._right, root._left
 
     def height(self) -> int:
         return self._node_height(self._root)

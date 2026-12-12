@@ -23,3 +23,11 @@ def test_traversing_tree(tree):
 
 def test_tree_iterator(tree):
     assert list(tree) == [4, 2, 5, 1, 3]
+
+def test_inverting_tree(tree):
+    tree._invert(tree._root)
+    assert list(tree) == [3,1,5,2,4]
+
+    # inverting twice returns the original tree
+    tree._invert(tree._root)
+    assert list(tree) == [4, 2, 5, 1, 3]
