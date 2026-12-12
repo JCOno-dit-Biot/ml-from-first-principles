@@ -1,4 +1,4 @@
-from collections.abc import Iterator, Generator
+from collections.abc import Iterator
 from typing import Generic, TypeVar
 
 T = TypeVar("T")
@@ -12,18 +12,23 @@ class Node(Generic[T]):
 
     def value(self):
         return self._value
+
+    def get_right(self):
+            return self._right
     
+    def get_left(self):
+        return self._left
+
+    def set_value(self, value):
+        self._value = value 
+        
     def set_right(self, child):
         self._right = child
 
     def set_left(self, child):
         self._left = child
 
-    def get_right(self):
-        return self._right
-
-    def get_left(self):
-        return self._left
+   
 
 
 class BinaryTree(Generic[T]):
