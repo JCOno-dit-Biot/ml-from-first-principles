@@ -32,6 +32,11 @@ class DynamicArray(Generic[T]):
             raise IndexError("Index is out of bounds")
         return self._data[index]
 
+    def __setitem__(self, index: int, value):
+        if index < 0 or index >= self._size:
+            raise IndexError("Index is out of bounds")
+        self._data[index] = value
+
     def __iter__(self) -> Iterator[T]:
         return DynamicArrayIterator(self)
 
