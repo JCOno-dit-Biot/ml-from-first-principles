@@ -53,6 +53,15 @@ class DynamicArray(Generic[T]):
         self._data[self._size] = value
         self._size += 1
 
+    def pop_last(self):
+        if self._size == 0:
+            raise IndexError("Array is empty")
+        val = self._data[self._size - 1]
+        self._data[self._size - 1] = None
+        # decrement size by 1
+        self._size-=1
+        return val
+
     def _resize(self, new_capacity: int):
         """
         Worst case is O(n) butonly happens ainfrequently
